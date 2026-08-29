@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Background circle plate -->
+  <circle cx="50" cy="50" r="48" fill="#0c0c16" />
+  <circle cx="50" cy="50" r="45" stroke="url(#shutterGrad)" stroke-width="4" stroke-opacity="0.8" />
+
+  <!-- Shutter aperture blades -->
+  <path d="M50 8 L35 34" stroke="#a855f7" stroke-width="2.5" stroke-opacity="0.5" />
+  <path d="M88 28 L58 45" stroke="#a855f7" stroke-width="2.5" stroke-opacity="0.5" />
+  <path d="M88 72 L58 55" stroke="#818cf8" stroke-width="2.5" stroke-opacity="0.5" />
+  <path d="M50 92 L65 66" stroke="#818cf8" stroke-width="2.5" stroke-opacity="0.5" />
+  <path d="M12 72 L42 55" stroke="#a855f7" stroke-width="2.5" stroke-opacity="0.5" />
+  <path d="M12 28 L42 45" stroke="#a855f7" stroke-width="2.5" stroke-opacity="0.5" />
+
+  <!-- Stylized geometric R -->
+  <path d="M34 26 L34 74" stroke="url(#rGrad)" stroke-width="9" stroke-linecap="round" />
+  <path d="M34 32 H54 C64 32, 64 48, 54 48 H34" stroke="url(#rGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M48 48 L66 74" stroke="url(#rGrad)" stroke-width="9" stroke-linecap="round" />
+  
+  <circle cx="43" cy="40" r="3" fill="#ffffff" opacity="0.95" />
+
+  <defs>
+    <linearGradient id="shutterGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a855f7" />
+      <stop offset="1" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="rGrad" x1="30" y1="25" x2="70" y2="75" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c084fc" />
+      <stop offset="0.5" stop-color="#a855f7" />
+      <stop offset="1" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+</svg>
