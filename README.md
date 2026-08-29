@@ -24,7 +24,7 @@ This portfolio showcases the creative post-production work of **Rohit Rai**, spe
 - **Interactive About Section**:
   - Profile image with live playback and status badge.
   - **3 Core Philosophy Pillars**: *Cinematic Pacing*, *Retention-First Architecture*, and *Sonic Impact*.
-  - **Animated Milestone Counters**: 700+ Videos Edited, 20+ Clients, 3+ Years, 15M+ Views.
+  - **Animated Milestone Counters**: 700+ Videos Edited, 20+ Clients, 3+ Years, 50M+ Views.
 - **Filterable Projects Grid**: Multi-category filter (`All`, `Documentary`, `Finance`, `Shorts`, `Commercial`, `Motion Design`) with video playback modals.
 - **Tools & Workflow Ecosystem**: Visual mastery cards for Adobe Premiere Pro, After Effects, DaVinci Resolve, Photoshop, and Audition with dynamic software logos.
 - **High-Conversion Contact Section**: Fast-inquiry form with copy-email triggers and social links.

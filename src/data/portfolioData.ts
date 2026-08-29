@@ -278,7 +278,7 @@ export const STATS_DATA: StatItem[] = [
   {
     id: 'stat-views',
     label: 'VIEWS ON EDITED CONTENT',
-    value: 15,
+    value: 50,
     suffix: 'M+',
     description: 'Organic audience reach across YouTube & social',
   },

@@ -347,7 +347,7 @@ The Statistics section (`StatsGrid.tsx` and `portfolioData.ts`) was updated to s
 1. `700+` **VIDEOS EDITED** (High-impact short & long-form cuts across channels)
 2. `20+` **CLIENTS & BRANDS** (Trusted creator and brand partnerships)
 3. `3+` **YEARS VIDEO EDITING** (Dedicated post-production & storytelling craft)
-4. `15M+` **VIEWS ON EDITED CONTENT** (Organic audience reach across YouTube & social)
+4. `50M+` **VIEWS ON EDITED CONTENT** (Organic audience reach across YouTube & social)
 
 ### 6. Responsive & Motion Verification
 - Tested and verified across 1440px, 1024px, 768px, 480px, 375px, and 320px viewports with zero horizontal page overflow.
@@ -407,7 +407,7 @@ The Statistics section (`StatsGrid.tsx` and `portfolioData.ts`) was updated to s
   - `700+ VIDEOS EDITED`
   - `20+ CLIENTS & BRANDS`
   - `3+ YEARS VIDEO EDITING`
-  - `15M+ VIEWS ON EDITED CONTENT`
+  - `50M+ VIEWS ON EDITED CONTENT`
 - **Best Work Carousel**: Complete and intact with 4 featured edits.
 - **Responsiveness**: Multi-viewport test across 1440px, 1024px, 768px, 480px, 375px, and 320px confirmed 0 horizontal overflow.
 - **Accessibility**: Semantic headings, keyboard focus traps prevented, clear ARIA labels, respect for `prefers-reduced-motion`.
@@ -446,7 +446,7 @@ Preserved the 4 verified metrics with count-up animation:
 1. `700+` **VIDEOS EDITED** (High-impact short & long-form cuts across channels)
 2. `20+` **CLIENTS & BRANDS** (Trusted creator and brand partnerships)
 3. `3+` **YEARS VIDEO EDITING** (Dedicated post-production & storytelling craft)
-4. `15M+` **VIEWS ON EDITED CONTENT** (Organic audience reach across YouTube & social)
+4. `50M+` **VIEWS ON EDITED CONTENT** (Organic audience reach across YouTube & social)
 
 ### 5. Editing Philosophy Cards ("WHAT DEFINES MY EDITS")
 Three editing philosophy cards in a responsive 3-column grid (`grid-cols-1 md:grid-cols-3`):
