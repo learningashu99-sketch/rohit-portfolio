@@ -1,5 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { ProjectItem } from '../../types';
+import { useInView } from '../../hooks/useInView';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import { Play, Pause, Film } from 'lucide-react';
 
 interface ProjectCardProps {
@@ -11,9 +13,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   className = '',
 }) => {
+  const cardRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+
+  const isInView = useInView(cardRef, { threshold: 0.1, rootMargin: '50px 0px' });
+  const isMobile = useIsMobile(768);
+
+  // Pause video if card scrolls out of the viewport
+  useEffect(() => {
+    if (!isInView && isPlaying) {
+      const video = videoRef.current;
+      if (video && !video.paused) {
+        video.pause();
+        setIsPlaying(false);
+      }
+    }
+  }, [isInView, isPlaying]);
 
   const handleTogglePlay = () => {
     const video = videoRef.current;
@@ -39,6 +56,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
   const handleMouseEnter = () => {
     setIsHovered(true);
+    if (isMobile) return; // Don't autoplay on hover on mobile touch
     const video = videoRef.current;
     if (video && video.paused) {
       video.muted = true;
@@ -58,6 +76,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
   return (
     <article
+      ref={cardRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={`group relative rounded-3xl p-5 sm:p-6 bg-[#0c0c16] border border-white/[0.08] hover:border-purple-500/40 transition-all duration-300 shadow-lg hover:shadow-[0_10px_35px_rgba(139,92,246,0.12)] flex flex-col justify-between overflow-hidden ${className}`}
@@ -92,7 +111,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               muted
               loop
               playsInline
-              preload="metadata"
+              preload={isMobile ? 'none' : 'metadata'}
               onLoadedMetadata={handleLoadedMetadata}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}

@@ -1,16 +1,19 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { VideoItem } from '../../types';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import { Play, Pause, Film } from 'lucide-react';
 
 interface VideoCardProps {
   video: VideoItem;
   position: 'center' | 'left' | 'right' | 'hidden';
+  isInView?: boolean;
   onClick?: () => void;
 }
 
 export const VideoCard: React.FC<VideoCardProps> = ({
   video,
   position,
+  isInView = true,
   onClick,
 }) => {
   const isCenter = position === 'center';
@@ -19,13 +22,14 @@ export const VideoCard: React.FC<VideoCardProps> = ({
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const isMobile = useIsMobile(768);
 
-  // Synchronize playback with center active state
+  // Synchronize playback with center active state AND viewport visibility
   useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl || !video.videoUrl) return;
 
-    if (isCenter) {
+    if (isCenter && isInView) {
       videoEl.muted = true;
       videoEl.defaultMuted = true;
       const playPromise = videoEl.play();
@@ -40,7 +44,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
       videoEl.pause();
       setIsPlaying(false);
     }
-  }, [isCenter, video.videoUrl]);
+  }, [isCenter, isInView, video.videoUrl]);
 
   const handleTogglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -72,7 +76,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({
   return (
     <div
       onClick={!isCenter ? onClick : undefined}
-      className={`absolute w-full max-w-[340px] sm:max-w-[480px] lg:max-w-[560px] xl:max-w-[620px] rounded-3xl p-5 sm:p-7 border backdrop-blur-xl transition-all duration-500 ease-out select-none flex flex-col justify-between overflow-hidden group ${transformClasses}`}
+      className={`absolute w-full max-w-[340px] sm:max-w-[480px] lg:max-w-[560px] xl:max-w-[620px] rounded-3xl p-5 sm:p-7 border ${
+        isMobile ? '' : 'backdrop-blur-xl'
+      } transition-all duration-500 ease-out select-none flex flex-col justify-between overflow-hidden group ${transformClasses}`}
       style={{ minHeight: '400px' }}
       aria-hidden={!isCenter}
     >
@@ -107,7 +113,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
               muted
               loop
               playsInline
-              preload="auto"
+              preload={isMobile ? 'none' : 'metadata'}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
               className={`absolute inset-0 m-auto ${

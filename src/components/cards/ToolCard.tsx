@@ -1,5 +1,6 @@
 import React from 'react';
 import { ToolItem } from '../../types';
+import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface ToolCardProps {
   tool: ToolItem;
@@ -15,6 +16,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({
   const isCenter = position === 'center';
   const isLeft = position === 'left';
   const isRight = position === 'right';
+  const isMobile = useIsMobile(768);
 
   // Full, high-fidelity official brand logos
   const renderToolLogo = () => {
@@ -231,7 +233,9 @@ export const ToolCard: React.FC<ToolCardProps> = ({
   return (
     <div
       onClick={!isCenter ? onClick : undefined}
-      className={`absolute w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] rounded-3xl p-6 sm:p-8 border backdrop-blur-xl transition-all duration-500 ease-out select-none flex flex-col justify-between overflow-hidden group ${transformClasses}`}
+      className={`absolute w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] rounded-3xl p-6 sm:p-8 border ${
+        isMobile ? '' : 'backdrop-blur-xl'
+      } transition-all duration-500 ease-out select-none flex flex-col justify-between overflow-hidden group ${transformClasses}`}
       style={{ minHeight: '360px' }}
       aria-hidden={!isCenter}
     >

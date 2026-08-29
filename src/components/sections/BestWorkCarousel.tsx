@@ -5,6 +5,7 @@ import { CarouselControls } from '../ui/CarouselControls';
 import { VideoCard } from '../cards/VideoCard';
 import { BEST_WORK_DATA } from '../../data/portfolioData';
 import { useGsapContext } from '../../hooks/useGsapContext';
+import { useInView } from '../../hooks/useInView';
 import { gsap, EASINGS } from '../../utils/gsapConfig';
 
 export const BestWorkCarousel: React.FC = () => {
@@ -12,6 +13,8 @@ export const BestWorkCarousel: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const carouselTrackRef = useRef<HTMLDivElement>(null);
   const totalItems = BEST_WORK_DATA.length;
+
+  const isInView = useInView(sectionRef, { threshold: 0.1, rootMargin: '100px 0px' });
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) => (prev === 0 ? totalItems - 1 : prev - 1));
@@ -28,10 +31,7 @@ export const BestWorkCarousel: React.FC = () => {
   // Keyboard navigation when section is focused or in viewport
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const isInViewport = rect.top < window.innerHeight && rect.bottom > 0;
-      if (!isInViewport) return;
+      if (!sectionRef.current || !isInView) return;
 
       if (e.key === 'ArrowLeft') {
         handlePrev();
@@ -42,7 +42,7 @@ export const BestWorkCarousel: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handlePrev, handleNext]);
+  }, [handlePrev, handleNext, isInView]);
 
   // Touch Swipe Gesture Handling
   const touchStartX = useRef<number | null>(null);
@@ -118,7 +118,7 @@ export const BestWorkCarousel: React.FC = () => {
     >
       {/* Subtle Background Radial Glow */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-purple-900/10 blur-[140px] rounded-full pointer-events-none -z-10"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] sm:w-[600px] h-[300px] sm:h-[400px] bg-purple-900/10 blur-[60px] sm:blur-[140px] rounded-full pointer-events-none -z-10"
         aria-hidden="true"
       />
 
@@ -146,6 +146,7 @@ export const BestWorkCarousel: React.FC = () => {
                 key={video.id}
                 video={video}
                 position={pos}
+                isInView={isInView}
                 onClick={() => {
                   if (pos === 'left') handlePrev();
                   if (pos === 'right') handleNext();

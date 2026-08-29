@@ -1,16 +1,19 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Creator } from '../../types';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import { Play, Pause } from 'lucide-react';
 
 interface CreatorCardProps {
   creator: Creator;
   position: 'center' | 'left' | 'right' | 'hidden';
+  isInView?: boolean;
   onClick?: () => void;
 }
 
 export const CreatorCard: React.FC<CreatorCardProps> = ({
   creator,
   position,
+  isInView = true,
   onClick,
 }) => {
   const isCenter = position === 'center';
@@ -19,13 +22,14 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const isMobile = useIsMobile(768);
 
-  // Synchronize playback with center active position
+  // Synchronize playback with center active position AND viewport visibility
   useEffect(() => {
     const videoEl = videoRef.current;
-    if (!videoEl) return;
+    if (!videoEl || !creator.videoUrl) return;
 
-    if (isCenter && creator.videoUrl) {
+    if (isCenter && isInView) {
       videoEl.muted = true;
       videoEl.defaultMuted = true;
       const playPromise = videoEl.play();
@@ -34,11 +38,11 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
           .then(() => setIsPlaying(true))
           .catch(() => setIsPlaying(false));
       }
-    } else if (creator.videoUrl) {
+    } else {
       videoEl.pause();
       setIsPlaying(false);
     }
-  }, [isCenter, creator.videoUrl]);
+  }, [isCenter, isInView, creator.videoUrl]);
 
   const handleLoadedMetadata = () => {
     const videoEl = videoRef.current;
@@ -72,13 +76,15 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
       '-translate-x-[65%] sm:-translate-x-[60%] lg:-translate-x-[55%] scale-[0.88] opacity-50 hover:opacity-75 z-10 border-white/[0.08] bg-[#0a0a12]/90 cursor-pointer';
   } else if (isRight) {
     transformClasses =
-      'translate-x-[65%] sm:translate-x-[60%] lg:translate-x-[55%] scale-[0.88] opacity-50 hover:opacity-75 z-10 border-white/[0.08] bg-[#0a0a12]/90 cursor-pointer';
+      'translate-x-[65%] sm:-translate-x-[60%] lg:-translate-x-[55%] scale-[0.88] opacity-50 hover:opacity-75 z-10 border-white/[0.08] bg-[#0a0a12]/90 cursor-pointer';
   }
 
   return (
     <div
       onClick={!isCenter ? onClick : undefined}
-      className={`absolute w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] rounded-3xl p-6 sm:p-7 border backdrop-blur-xl transition-all duration-500 ease-out select-none flex flex-col justify-between overflow-hidden group ${transformClasses}`}
+      className={`absolute w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] rounded-3xl p-6 sm:p-7 border ${
+        isMobile ? '' : 'backdrop-blur-xl'
+      } transition-all duration-500 ease-out select-none flex flex-col justify-between overflow-hidden group ${transformClasses}`}
       style={{ minHeight: '380px' }}
       aria-hidden={!isCenter}
     >
@@ -107,7 +113,7 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
               muted
               loop
               playsInline
-              preload="metadata"
+              preload={isMobile ? 'none' : 'metadata'}
               onLoadedMetadata={handleLoadedMetadata}
               className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
             />

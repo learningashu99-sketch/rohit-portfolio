@@ -34,11 +34,14 @@
     --color-border-purple: rgba(139, 92, 246, 0.35);
   }
 
-  body {
+  html, body {
     background-color: var(--color-bg-base);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
     letter-spacing: -0.01em;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
   }
 
   h1, h2, h3, h4, h5, h6 {

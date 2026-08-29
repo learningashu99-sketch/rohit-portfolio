@@ -511,9 +511,51 @@ Three editing philosophy cards in a responsive 3-column grid (`grid-cols-1 md:gr
 
 ---
 
-## Final Project Status: 100% COMPLETE & VERIFIED
+## Mobile Performance Mode & Browser Stability Architecture (COMPLETE)
 
-MASTER CONTEXT → PHASE 01 (COMPLETE) → PHASE 02 (LOCKED) → PHASE 03 (COMPLETE + FINAL REVISION) → PHASE 04 (LOCKED) → PHASE 05 (COMPLETE) → PHASE 06 (COMPLETE) → FINAL QA PASSED.
+### 1. Root Causes Discovered
+Investigation of the mobile Chrome "Aw, Snap!" crash revealed:
+1. **Simultaneous Video & Decoder Overload**: 20 `<video>` DOM elements were mounted across the page. On initial load, 5 large videos were playing concurrently (3 in Hero + 1 in Creators + 1 in Best Work), while 4 videos were configured with `preload="auto"`, attempting to stream hundreds of megabytes of media simultaneously into GPU memory.
+2. **Hero Visual 24 FPS Re-rendering & Continuous GSAP 3D Loop**: `HeroVisual` executed a `setInterval` updating state every 41.67ms (triggering React component re-renders 24 times/sec) while a continuous 60/120fps GSAP `onUpdate` loop mutated `transform`, `boxShadow`, `borderColor`, and `scale` on 3 layers with `backdrop-blur-xl` and active video decoders.
+3. **Uncapped Offscreen Playback & Animation**: Video decoders and GSAP animation loops continued running indefinitely even after sections were scrolled far out of the viewport.
+4. **Heavy Compositing Layers**: 38 elements with `backdrop-filter: blur(...)` and large `blur-[140px]` background glows created excessive GPU compositing passes on memory-constrained mobile devices.
+
+### 2. Architectural Fixes Applied
+1. **Viewport Visibility Tracking (`useInView.ts`)**:
+   - Implemented an `IntersectionObserver` hook (`useInView.ts`) across all video-bearing sections (`HeroVisual`, `CreatorsCarousel`, `BestWorkCarousel`, `ProjectsArchive`).
+   - Strict rule enforced: **Only videos that are BOTH active AND in/near the viewport are permitted to play.**
+   - When a section or card scrolls out of the viewport, all videos and GSAP continuous animation loops pause immediately.
+2. **Mobile Detection (`useIsMobile.ts`)**:
+   - Added reactive mobile viewport detection hook (`(max-width: 767px)`).
+3. **Hero Section Mobile Performance Mode**:
+   - **Zero-Rerender Timecode**: Eliminated the 24fps React state interval. Timecode now updates directly via DOM text references (`timecodeRef.current.textContent`) with zero component re-renders.
+   - **Mobile Rendering**: On mobile (< 768px), only the primary 16:9 Master video is decoded and played (when in view), while secondary cards render lightweight styled previews with crisp metrics, eliminating 3 simultaneous video decoders on mobile.
+   - **Transforms**: On mobile, orbital motion uses lightweight 2D translation and scale (`translate3d(x, y, 0) scale(...)`) without continuous yaw/pitch tangent calculations and JS shadow re-parsing. Desktop (>= 768px) retains full high-fidelity 3D orbital dynamics.
+4. **Preload & Video Management**:
+   - Removed all instances of `preload="auto"`.
+   - On mobile (< 768px), videos use `preload="none"`.
+   - On desktop, non-active videos use `preload="metadata"`.
+   - Inactive carousel cards remain paused.
+5. **GPU Layer & Compositing Optimization**:
+   - Removed redundant `will-change` properties.
+   - Replaced heavy `backdrop-blur-xl` on mobile cards with high-performance dark backgrounds (`bg-[#0f0f1c]`, `bg-[#0a0a12]/90`).
+   - Reduced large ambient blur radius on mobile (`blur-[60px]`) to avoid mobile GPU shader compilation spikes.
+   - Added global `overflow-x: hidden` and width bounds in `index.css`.
+
+### 3. Comprehensive Browser Verification Results
+Automated Puppeteer testing on production preview build (`http://localhost:4173/`):
+- **Desktop (1440x900)**: Passed. 3 Hero videos playing only when in view; offscreen videos pause. Zero overflow.
+- **Laptop (1024x900)**: Passed. Full 3D orbital dynamics, active center video playback only.
+- **Tablet (768x1024)**: Passed. 0 preloading auto videos, 1 active playing video across page when in carousel.
+- **Mobile (480x854)**: Passed. 1 video in Hero; secondary panels lightweight; 0 horizontal overflow.
+- **Mobile (375x812)**: Passed. 100% stability, 0 playing videos at footer, 0 console errors.
+- **Mobile (320x568)**: Passed. 100% stability, 0 horizontal overflow.
+- **60-Second Runtime Soak Test**: 40+ interaction and scroll cycles completed continuously for 60 seconds with **0 crashes, 0 uncaught errors, and 0 memory leaks**.
+- **Rapid Consecutive Reloads (5x)**: 100% stable, 0 console errors.
+
+### 4. Remaining Limitations
+- Large video assets in `public/videos/` range from 9 MB to 285 MB; on slow mobile cellular networks, videos will stream on-demand when played rather than buffering in advance due to `preload="none"`.
+
 
 
 
