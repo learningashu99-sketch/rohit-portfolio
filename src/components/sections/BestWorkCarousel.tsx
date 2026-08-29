@@ -98,16 +98,12 @@ export const BestWorkCarousel: React.FC = () => {
     []
   );
 
-  const getPosition = (index: number): 'center' | 'left' | 'right' | 'hidden' => {
-    if (index === activeIndex) return 'center';
+  const prevIndex = (activeIndex - 1 + totalItems) % totalItems;
+  const nextIndex = (activeIndex + 1) % totalItems;
 
-    const prevIndex = activeIndex === 0 ? totalItems - 1 : activeIndex - 1;
-    const nextIndex = activeIndex === totalItems - 1 ? 0 : activeIndex + 1;
-
-    if (index === prevIndex) return 'left';
-    if (index === nextIndex) return 'right';
-    return 'hidden';
-  };
+  const prevVideo = BEST_WORK_DATA[prevIndex];
+  const activeVideo = BEST_WORK_DATA[activeIndex];
+  const nextVideo = BEST_WORK_DATA[nextIndex];
 
   return (
     <section
@@ -139,21 +135,31 @@ export const BestWorkCarousel: React.FC = () => {
           onTouchEnd={handleTouchEnd}
           className="relative w-full max-w-6xl mx-auto h-[440px] sm:h-[480px] lg:h-[520px] flex items-center justify-center overflow-visible"
         >
-          {BEST_WORK_DATA.map((video, index) => {
-            const pos = getPosition(index);
-            return (
-              <VideoCard
-                key={video.id}
-                video={video}
-                position={pos}
-                isInView={isInView}
-                onClick={() => {
-                  if (pos === 'left') handlePrev();
-                  if (pos === 'right') handleNext();
-                }}
-              />
-            );
-          })}
+          {/* Left Preview */}
+          <VideoCard
+            key={prevVideo.id}
+            video={prevVideo}
+            position="left"
+            isInView={isInView}
+            onClick={handlePrev}
+          />
+
+          {/* Active Center */}
+          <VideoCard
+            key={activeVideo.id}
+            video={activeVideo}
+            position="center"
+            isInView={isInView}
+          />
+
+          {/* Right Preview */}
+          <VideoCard
+            key={nextVideo.id}
+            video={nextVideo}
+            position="right"
+            isInView={isInView}
+            onClick={handleNext}
+          />
         </div>
 
         {/* Carousel Prev/Next & Dot Controls */}

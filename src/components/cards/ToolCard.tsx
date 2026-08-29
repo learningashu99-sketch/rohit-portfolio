@@ -4,7 +4,7 @@ import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface ToolCardProps {
   tool: ToolItem;
-  position: 'center' | 'left' | 'right' | 'hidden';
+  position: 'center' | 'left' | 'right';
   onClick?: () => void;
 }
 
@@ -218,7 +218,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({
   };
 
   // 3-card positioning classes
-  let transformClasses = 'opacity-0 pointer-events-none scale-75 z-0';
+  let transformClasses = '';
   if (isCenter) {
     transformClasses =
       'translate-x-0 scale-100 opacity-100 z-20 shadow-[0_0_50px_rgba(139,92,246,0.22)] border-purple-500/50 bg-[#0f0f1c]';

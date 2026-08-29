@@ -34,7 +34,7 @@ const STATS_ITEMS: StatItemNumeric[] = [
   },
   {
     id: 'stat-views',
-    targetValue: 50,
+    targetValue: 15,
     suffix: 'M+',
     label: 'VIEWS ON EDITED CONTENT',
     description: 'Organic audience reach across YouTube & social',

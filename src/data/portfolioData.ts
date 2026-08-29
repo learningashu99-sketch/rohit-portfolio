@@ -14,13 +14,11 @@ export const PROFILE_INFO = {
   title: 'Video Editor & Storyteller',
   tagline: 'I turn raw footage into stories that hit.',
   subtext: 'Specializing in high-retention editing, cinematic pacing, visual storytelling, and motion design for top creators and forward-thinking brands.',
-  email: 'hello@rohitrai.com', // Placeholder
+  email: 'rohitrai9968@gmail.com',
+  phone: '+91 78387 18477',
   availability: 'Available for Select Projects & Retainers',
   socials: {
-    instagram: '#',
-    youtube: '#',
-    twitter: '#',
-    linkedin: '#',
+    instagram: 'https://www.instagram.com/rohit._1028/',
   },
 };
 
@@ -278,7 +276,7 @@ export const STATS_DATA: StatItem[] = [
   {
     id: 'stat-views',
     label: 'VIEWS ON EDITED CONTENT',
-    value: 50,
+    value: 15,
     suffix: 'M+',
     description: 'Organic audience reach across YouTube & social',
   },

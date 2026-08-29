@@ -98,16 +98,12 @@ export const CreatorsCarousel: React.FC = () => {
     []
   );
 
-  const getPosition = (index: number): 'center' | 'left' | 'right' | 'hidden' => {
-    if (index === activeIndex) return 'center';
+  const prevIndex = (activeIndex - 1 + totalItems) % totalItems;
+  const nextIndex = (activeIndex + 1) % totalItems;
 
-    const prevIndex = activeIndex === 0 ? totalItems - 1 : activeIndex - 1;
-    const nextIndex = activeIndex === totalItems - 1 ? 0 : activeIndex + 1;
-
-    if (index === prevIndex) return 'left';
-    if (index === nextIndex) return 'right';
-    return 'hidden';
-  };
+  const prevCreator = CREATORS_DATA[prevIndex];
+  const activeCreator = CREATORS_DATA[activeIndex];
+  const nextCreator = CREATORS_DATA[nextIndex];
 
   return (
     <section
@@ -139,21 +135,31 @@ export const CreatorsCarousel: React.FC = () => {
           onTouchEnd={handleTouchEnd}
           className="relative w-full max-w-5xl mx-auto h-[400px] sm:h-[420px] flex items-center justify-center overflow-visible"
         >
-          {CREATORS_DATA.map((creator, index) => {
-            const pos = getPosition(index);
-            return (
-              <CreatorCard
-                key={creator.id}
-                creator={creator}
-                position={pos}
-                isInView={isInView}
-                onClick={() => {
-                  if (pos === 'left') handlePrev();
-                  if (pos === 'right') handleNext();
-                }}
-              />
-            );
-          })}
+          {/* Left Preview */}
+          <CreatorCard
+            key={prevCreator.id}
+            creator={prevCreator}
+            position="left"
+            isInView={isInView}
+            onClick={handlePrev}
+          />
+
+          {/* Active Center */}
+          <CreatorCard
+            key={activeCreator.id}
+            creator={activeCreator}
+            position="center"
+            isInView={isInView}
+          />
+
+          {/* Right Preview */}
+          <CreatorCard
+            key={nextCreator.id}
+            creator={nextCreator}
+            position="right"
+            isInView={isInView}
+            onClick={handleNext}
+          />
         </div>
 
         {/* Carousel Prev/Next & Dot Controls */}

@@ -556,6 +556,67 @@ Automated Puppeteer testing on production preview build (`http://localhost:4173/
 ### 4. Remaining Limitations
 - Large video assets in `public/videos/` range from 9 MB to 285 MB; on slow mobile cellular networks, videos will stream on-demand when played rather than buffering in advance due to `preload="none"`.
 
+---
+
+## Final Revision — Full Website QA + Creator Carousel Fix (COMPLETE & PRODUCTION-READY)
+
+### 1. Root Cause & Solution for Creator Carousel Bug
+- **Bug Diagnosed**: In the 4-item circular carousel, mapping over the full array with relative class assignments caused the 4th "hidden" card to have no translateX offset. On state changes, it animated directly across the center (`translate-x-0`) while fading, colliding visually with adjacent cards and causing ghost text/media overlap during forward, reverse, or rapid navigation.
+- **Permanent Fix Applied**:
+  - Replaced full-array DOM mapping in `CreatorsCarousel.tsx`, `BestWorkCarousel.tsx`, and `ToolsCarousel.tsx` with an explicit **3-slot architecture**:
+    - `prevSlot` (LEFT): `(activeIndex - 1 + totalItems) % totalItems` with stable ID key, dimmed opacity (0.5), scale (0.88), paused video, click-to-navigate.
+    - `activeSlot` (CENTER): `activeIndex` with stable ID key, full opacity (1.0), scale (1.0), purple glow, active video playback synchronized with viewport in-view.
+    - `nextSlot` (RIGHT): `(activeIndex + 1) % totalItems` with stable ID key, dimmed opacity (0.5), scale (0.88), paused video, click-to-navigate.
+  - Using stable `creator.id` / `video.id` / `tool.id` keys ensures zero state collision, no stale DOM reuse, and no ghost cards entering or exiting across the center.
+
+### 2. Video & Media Asset Verification
+- **All 11 Video Assets Verified via HTTP**:
+  1. `/videos/bunker-16x9.mp4` (9.69 MB) — HTTP 200 OK (video/mp4)
+  2. `/videos/harshad-9x16.mp4` (10.16 MB) — HTTP 200 OK (video/mp4)
+  3. `/videos/bat-n-banters-9x16.mp4` (111.67 MB) — HTTP 200 OK (video/mp4)
+  4. `/videos/why-no-jobs-documentary.mp4` (175.18 MB) — HTTP 200 OK (video/mp4)
+  5. `/videos/coca-cola-239.mp4` (76.61 MB) — HTTP 200 OK (video/mp4)
+  6. `/videos/map-animation.mp4` (90.19 MB) — HTTP 200 OK (video/mp4)
+  7. `/videos/vodafone-idea.mp4` (266.35 MB) — HTTP 200 OK (video/mp4)
+  8. `/videos/match-trade-ipl-9x16.mp4` (285.26 MB) — HTTP 200 OK (video/mp4)
+  9. `/videos/match-prediction-9x16.mp4` (111.67 MB) — HTTP 200 OK (video/mp4)
+  10. `/videos/harshad-full-master-9x16.mp4` (250.99 MB) — HTTP 200 OK (video/mp4)
+  11. `/videos/why-no-jobs-extended-doc.mp4` (252.25 MB) — HTTP 200 OK (video/mp4)
+- **Image & Brand Assets**:
+  - `/images/rohit-portrait.jpg` (546 KB) — HTTP 200 OK
+  - `/images/rohit-avatar.jpg` (330 KB) — HTTP 200 OK
+  - `/seekho-logo.png` (18.5 KB) — HTTP 200 OK
+  - 5 authentic vector SVG logos in Tools (Premiere Pro, After Effects, DaVinci Resolve, Photoshop, Audition) — 100% verified
+
+### 3. Verified Client Stats & Content Audit
+- Verified Statistics updated across `portfolioData.ts`, `StatsGrid.tsx`, and `About.tsx`:
+  - **700+** Videos Edited
+  - **20+** Clients & Brands
+  - **3+** Years Video Editing Experience
+  - **15M+** Views On Edited Content
+- Verified Contact Channels:
+  - Email: `rohitrai9968@gmail.com`
+  - Phone: `+91 78387 18477`
+  - Instagram: `https://www.instagram.com/rohit._1028/`
+- Zero placeholders, zero lorem ipsum, zero fake testimonials.
+
+### 4. Interactive & Multi-Viewport QA Results
+- **Automated Browser Test Suite Execution (`test-final-revision-qa.js`)**:
+  - Hero Section: Verified (H1, Eyebrow, Name, CTA, Scroll indicator, HeroVisual).
+  - Creators Carousel: 4-step forward (`Rachit → Aman → Bat n Banters → Seekho → Rachit`), 4-step reverse (`Rachit → Seekho → Bat n Banters → Aman → Rachit`), and 10-click rapid navigation verified. Exactly 1 center, 1 left, 1 right, 3 unique names. Zero mixed/stale cards.
+  - About Section: Verified portrait, avatar, 4 count-up verified stats, 3 philosophy cards.
+  - Best Work Carousel: 4-step forward navigation and video playback sync verified.
+  - Projects Archive: 6 category filters (`ALL`, `DOCUMENTARY`, `FINANCE`, `COMMERCIAL`, `MOTION DESIGN`, `SPORTS & SHORTS`) verified.
+  - Tools Carousel: 5 tools with real SVG logos verified.
+  - Contact Section: All 3 verified links (`mailto:`, `tel:`, `instagram`) tested and working.
+  - Navbar: Desktop links and mobile drawer (open, close, Escape key) verified.
+  - Multi-Viewport Overflow Test (1440x900, 1280x800, 1024x768, 768x1024, 480x854, 375x812, 320x568): **0 horizontal overflow across all 7 viewports**.
+  - Console Audit: **0 uncaught errors, 0 React errors, 0 unhandled rejections**.
+  - Network Audit: **0 404s, 0 missing assets**.
+
+### 5. Final Status
+**ALL TESTS PASSED — THE WEBSITE IS FULLY VERIFIED AND PRODUCTION-READY.**
+
 
 
 

@@ -108,18 +108,12 @@ export const ToolsCarousel: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // Determine card position relative to activeIndex
-  const getCardPosition = (index: number): 'center' | 'left' | 'right' | 'hidden' => {
-    if (index === activeIndex) return 'center';
+  const prevIndex = (activeIndex - 1 + totalItems) % totalItems;
+  const nextIndex = (activeIndex + 1) % totalItems;
 
-    const prevIndex = (activeIndex - 1 + totalItems) % totalItems;
-    if (index === prevIndex) return 'left';
-
-    const nextIndex = (activeIndex + 1) % totalItems;
-    if (index === nextIndex) return 'right';
-
-    return 'hidden';
-  };
+  const prevTool = TOOLS_DATA[prevIndex];
+  const activeTool = TOOLS_DATA[activeIndex];
+  const nextTool = TOOLS_DATA[nextIndex];
 
   return (
     <section
@@ -153,17 +147,28 @@ export const ToolsCarousel: React.FC = () => {
         onTouchEnd={handleTouchEnd}
       >
         <div className="relative w-full max-w-4xl flex items-center justify-center min-h-[380px]">
-          {TOOLS_DATA.map((tool, index) => {
-            const position = getCardPosition(index);
-            return (
-              <ToolCard
-                key={tool.id}
-                tool={tool}
-                position={position}
-                onClick={() => setActiveIndex(index)}
-              />
-            );
-          })}
+          {/* Left Preview */}
+          <ToolCard
+            key={prevTool.id}
+            tool={prevTool}
+            position="left"
+            onClick={handlePrev}
+          />
+
+          {/* Active Center */}
+          <ToolCard
+            key={activeTool.id}
+            tool={activeTool}
+            position="center"
+          />
+
+          {/* Right Preview */}
+          <ToolCard
+            key={nextTool.id}
+            tool={nextTool}
+            position="right"
+            onClick={handleNext}
+          />
         </div>
 
         {/* Carousel Controls */}

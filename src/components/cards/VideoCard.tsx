@@ -5,7 +5,7 @@ import { Play, Pause, Film } from 'lucide-react';
 
 interface VideoCardProps {
   video: VideoItem;
-  position: 'center' | 'left' | 'right' | 'hidden';
+  position: 'center' | 'left' | 'right';
   isInView?: boolean;
   onClick?: () => void;
 }
@@ -48,6 +48,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
 
   const handleTogglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!isCenter) return;
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
@@ -61,7 +62,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
   };
 
   // 3-card positioning classes for center-dominant cinematic carousel
-  let transformClasses = 'opacity-0 pointer-events-none scale-75 z-0';
+  let transformClasses = '';
   if (isCenter) {
     transformClasses =
       'translate-x-0 scale-100 opacity-100 z-20 shadow-[0_0_50px_rgba(139,92,246,0.24)] border-purple-500/50 bg-[#0f0f1c]';

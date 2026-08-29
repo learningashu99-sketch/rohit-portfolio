@@ -5,7 +5,7 @@ import { Play, Pause } from 'lucide-react';
 
 interface CreatorCardProps {
   creator: Creator;
-  position: 'center' | 'left' | 'right' | 'hidden';
+  position: 'center' | 'left' | 'right';
   isInView?: boolean;
   onClick?: () => void;
 }
@@ -54,6 +54,7 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
 
   const handleTogglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!isCenter) return;
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
@@ -67,7 +68,7 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
   };
 
   // 3-card positioning classes
-  let transformClasses = 'opacity-0 pointer-events-none scale-75 z-0';
+  let transformClasses = '';
   if (isCenter) {
     transformClasses =
       'translate-x-0 scale-100 opacity-100 z-20 shadow-[0_0_50px_rgba(139,92,246,0.22)] border-purple-500/50 bg-[#0f0f1c]';
@@ -76,7 +77,7 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
       '-translate-x-[65%] sm:-translate-x-[60%] lg:-translate-x-[55%] scale-[0.88] opacity-50 hover:opacity-75 z-10 border-white/[0.08] bg-[#0a0a12]/90 cursor-pointer';
   } else if (isRight) {
     transformClasses =
-      'translate-x-[65%] sm:-translate-x-[60%] lg:-translate-x-[55%] scale-[0.88] opacity-50 hover:opacity-75 z-10 border-white/[0.08] bg-[#0a0a12]/90 cursor-pointer';
+      'translate-x-[65%] sm:translate-x-[60%] lg:translate-x-[55%] scale-[0.88] opacity-50 hover:opacity-75 z-10 border-white/[0.08] bg-[#0a0a12]/90 cursor-pointer';
   }
 
   return (
