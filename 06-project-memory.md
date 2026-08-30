@@ -593,7 +593,7 @@ Automated Puppeteer testing on production preview build (`http://localhost:4173/
   - **700+** Videos Edited
   - **20+** Clients & Brands
   - **3+** Years Video Editing Experience
-  - **15M+** Views On Edited Content
+  - **50M+** Views On Edited Content
 - Verified Contact Channels:
   - Email: `rohitrai9968@gmail.com`
   - Phone: `+91 78387 18477`
