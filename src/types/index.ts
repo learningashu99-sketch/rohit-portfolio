@@ -10,6 +10,7 @@ export interface Creator {
   image?: string;
   logoUrl?: string;
   videoUrl?: string;
+  posterUrl?: string;
   description?: string;
 }
 
@@ -18,6 +19,7 @@ export interface VideoItem {
   title: string;
   category: string;
   videoUrl: string;
+  posterUrl?: string;
   thumbnail?: string;
   creatorOrClient?: string;
   duration?: string;
@@ -33,6 +35,7 @@ export interface ProjectItem {
   category: string;
   filterCategory: string;
   videoUrl?: string;
+  posterUrl?: string;
   aspectRatio?: '16:9' | '9:16' | '2.39:1';
   clientOrCreator?: string;
   description?: string;

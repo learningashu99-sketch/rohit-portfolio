@@ -39,18 +39,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     if (video.paused) {
       video.muted = true;
       video.defaultMuted = true;
-      video.play().then(() => setIsPlaying(true)).catch(() => {});
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch((err: Error) => {
+            if (err.name !== 'AbortError') setIsPlaying(false);
+          });
+      }
     } else {
       video.pause();
       setIsPlaying(false);
-    }
-  };
-
-  const handleLoadedMetadata = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused && video.currentTime === 0) {
-      video.currentTime = 0.5;
     }
   };
 
@@ -61,7 +60,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     if (video && video.paused) {
       video.muted = true;
       video.defaultMuted = true;
-      video.play().then(() => setIsPlaying(true)).catch(() => {});
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch((err: Error) => {
+            if (err.name !== 'AbortError') setIsPlaying(false);
+          });
+      }
     }
   };
 
@@ -108,11 +114,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <video
               ref={videoRef}
               src={project.videoUrl}
+              poster={project.posterUrl}
               muted
               loop
               playsInline
               preload={isMobile ? 'none' : 'metadata'}
-              onLoadedMetadata={handleLoadedMetadata}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
               className={`absolute inset-0 m-auto ${

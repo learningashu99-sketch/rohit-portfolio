@@ -29,28 +29,46 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
     const videoEl = videoRef.current;
     if (!videoEl || !creator.videoUrl) return;
 
+    let isCancelled = false;
+
     if (isCenter && isInView) {
       videoEl.muted = true;
       videoEl.defaultMuted = true;
-      const playPromise = videoEl.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => setIsPlaying(true))
-          .catch(() => setIsPlaying(false));
+
+      const attemptPlay = () => {
+        if (isCancelled || !videoEl) return;
+        const playPromise = videoEl.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              if (!isCancelled) setIsPlaying(true);
+            })
+            .catch((err: Error) => {
+              if (err.name !== 'AbortError') {
+                setIsPlaying(false);
+              }
+            });
+        }
+      };
+
+      if (videoEl.readyState >= 2) {
+        attemptPlay();
+      } else {
+        const handleCanPlay = () => {
+          attemptPlay();
+          videoEl.removeEventListener('canplay', handleCanPlay);
+        };
+        videoEl.addEventListener('canplay', handleCanPlay, { once: true });
       }
     } else {
       videoEl.pause();
       setIsPlaying(false);
     }
-  }, [isCenter, isInView, creator.videoUrl]);
 
-  const handleLoadedMetadata = () => {
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-    if (videoEl.paused && videoEl.currentTime === 0) {
-      videoEl.currentTime = 0.5;
-    }
-  };
+    return () => {
+      isCancelled = true;
+    };
+  }, [isCenter, isInView, creator.videoUrl]);
 
   const handleTogglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -111,11 +129,11 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({
             <video
               ref={videoRef}
               src={creator.videoUrl}
+              poster={creator.posterUrl}
               muted
               loop
               playsInline
-              preload={isMobile ? 'none' : 'metadata'}
-              onLoadedMetadata={handleLoadedMetadata}
+              preload={isCenter ? 'auto' : (isMobile ? 'none' : 'metadata')}
               className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f1c]/90 via-transparent to-transparent pointer-events-none" />

@@ -29,21 +29,45 @@ export const VideoCard: React.FC<VideoCardProps> = ({
     const videoEl = videoRef.current;
     if (!videoEl || !video.videoUrl) return;
 
+    let isCancelled = false;
+
     if (isCenter && isInView) {
       videoEl.muted = true;
       videoEl.defaultMuted = true;
-      const playPromise = videoEl.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => setIsPlaying(true))
-          .catch(() => {
-            setIsPlaying(false);
-          });
+
+      const attemptPlay = () => {
+        if (isCancelled || !videoEl) return;
+        const playPromise = videoEl.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              if (!isCancelled) setIsPlaying(true);
+            })
+            .catch((err: Error) => {
+              if (err.name !== 'AbortError') {
+                setIsPlaying(false);
+              }
+            });
+        }
+      };
+
+      if (videoEl.readyState >= 2) {
+        attemptPlay();
+      } else {
+        const handleCanPlay = () => {
+          attemptPlay();
+          videoEl.removeEventListener('canplay', handleCanPlay);
+        };
+        videoEl.addEventListener('canplay', handleCanPlay, { once: true });
       }
     } else {
       videoEl.pause();
       setIsPlaying(false);
     }
+
+    return () => {
+      isCancelled = true;
+    };
   }, [isCenter, isInView, video.videoUrl]);
 
   const handleTogglePlay = (e: React.MouseEvent) => {
@@ -111,10 +135,11 @@ export const VideoCard: React.FC<VideoCardProps> = ({
             <video
               ref={videoRef}
               src={video.videoUrl}
+              poster={video.posterUrl}
               muted
               loop
               playsInline
-              preload={isMobile ? 'none' : 'metadata'}
+              preload={isCenter ? 'auto' : (isMobile ? 'none' : 'metadata')}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
               className={`absolute inset-0 m-auto ${

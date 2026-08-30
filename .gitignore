@@ -39,6 +39,7 @@ Thumbs.db
 
 # Raw Video Working Files
 /Project-vid/
+/public/videos_raw_backup/
 
 # Local QA & Testing Artifacts
 /*.png
